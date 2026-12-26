@@ -1,5 +1,6 @@
 import { useState } from "react";
 import TodoForm from "./components/todo-form/todo-form";
+import TodoList from "./components/todo-form/todo-list/todo-list";
 import "./App.css";
 
 function App() {
@@ -34,10 +35,12 @@ function App() {
   return (
     <div className="app">
       <h1>Список дел</h1>
+      <TodoForm onAdd={addTodo} />
       <p className="stats">
         Выполнено: {doneCount} из {todos.length}
       </p>
-      <TodoForm onAdd={addTodo} />
+
+      <TodoList todos={todos} onToggle={toggleTodo} onDelete={deleteTodo} />
     </div>
   );
 }

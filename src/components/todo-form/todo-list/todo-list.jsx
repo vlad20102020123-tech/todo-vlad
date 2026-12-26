@@ -1,5 +1,5 @@
 
-function TodoForm  ({todos, onToggle, onDelete})  {
+function TodoList({todos, onToggle, onDelete})  {
    
   return (
     <div>
@@ -8,6 +8,7 @@ function TodoForm  ({todos, onToggle, onDelete})  {
       ) : (
         <ul>
             {todos.map((todo) => {
+                return(
                 <li key={todo.id}>
                     <label>
                         <input type="checkbox"
@@ -18,6 +19,7 @@ function TodoForm  ({todos, onToggle, onDelete})  {
                     </label>
                     <button onClick={() => onDelete(todo.id)}>X</button>
                 </li>
+                )
             })}
         
         </ul>
@@ -26,4 +28,4 @@ function TodoForm  ({todos, onToggle, onDelete})  {
   )
 }
 
-export default TodoForm
+export default TodoList
